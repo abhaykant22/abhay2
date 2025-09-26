@@ -1,0 +1,90 @@
+<nav class="main-navbar">
+  <!-- Make entire logo clickable -->
+  <div class="logo-section" [routerLink]="['/']" style="cursor: pointer;">
+    <div class="hexagon">H</div>
+    <div class="logo-text">
+      <div class="shop-name">HEXASHOP</div>
+      <div class="tagline">ONLINE SHOPPING</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <!-- Home with hover dropdown -->
+    <li class="home-nav"
+        (mouseenter)="showDropdown()"
+        (mouseleave)="hideDropdownWithDelay()">
+      <a routerLink="/">Home</a>
+
+      <ul class="dropdown" *ngIf="dropdownVisible">
+        <li (click)="filterProducts('all')">All Collection</li>
+        <li (click)="filterProducts('men')">Men Collection</li>
+        <li (click)="filterProducts('women')">Women Collection</li>
+      </ul>
+    </li>
+
+    <li><a routerLink="/about">About us</a></li>
+    <li><a routerLink="/contact">Contact us</a></li>
+  </ul>
+
+  <div class="icons">
+    <!-- Search icon -->
+    <span class="icon" (click)="toggleSearchMenu()">
+      <fa-icon [icon]="faSearch"></fa-icon>
+    </span>
+
+    <!-- Search box (conditionally visible) -->
+    <div class="search-box" *ngIf="showSearchMenu">
+      <input
+        type="text"
+        placeholder="Search products..."
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="searchProducts()"
+      />
+      <button (click)="searchProducts()">Search</button>
+    </div>
+
+    <!-- User icon -->
+    <!-- <span class="icon">
+      <a [routerLink]="['/user']">
+        <fa-icon [icon]="faUser"></fa-icon>
+      </a>
+    </span> -->
+
+  <!-- When logged in -->
+<!-- When logged in -->
+<span *ngIf="authService.isLoggedIn()" class="user-info" (click)="onUserClick()">
+  <fa-icon [icon]="faUser"></fa-icon>
+  <!-- {{ authService.getUsername() }} -->
+</span>
+
+<!-- When logged out -->
+<span *ngIf="!authService.isLoggedIn()" class="login-link" (click)="onUserClick()">
+  <fa-icon [icon]="faUser"></fa-icon>
+</span>
+
+
+<!-- Wishlist icon -->
+    <!-- <span class="icon">
+      <a [routerLink]="['/wishlist']" [queryParams]="{ title: 'Wishlist', type: 'product' }">
+        <fa-icon [icon]="faHeart"></fa-icon> Wishlist
+      </a>
+    </span> -->
+
+    <span class="icon wishlist-icon">
+  <a [routerLink]="['/wishlist']" [queryParams]="{ title: 'Wishlist', type: 'product' }">
+    <fa-icon [icon]="faHeart"></fa-icon>
+    <!-- 🔴 Show count -->
+    <span class="wishlist-count" *ngIf="wishlistCount > 0">{{ wishlistCount }}</span>
+  </a>
+</span>
+
+
+    <!-- Shopping cart icon -->
+    <span class="icon cart-icon">
+  <a [routerLink]="['/shippingcart']">
+    <fa-icon [icon]="faShoppingCart"></fa-icon>
+    <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+  </a>
+</span>
+  </div>
+</nav>

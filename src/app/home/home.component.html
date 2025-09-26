@@ -1,0 +1,248 @@
+<div class="banner">
+  <div class="left-text">
+    <h3>NEW COLLECTION</h3>
+    <h1>Get 25% Off<br>On Selected Items</h1>
+    <p class="promo-text">Use this code to receive 50% discount off all products</p>
+    <button routerLink="/view" [queryParams]="{ type: 'collection' }" class="btn-view">
+      View The Collection
+    </button>
+  </div>
+  <div class="right-image">
+    <img src="assets/model.png" alt="Fashion Models" />
+  </div>
+</div>
+
+<!-- Carousel Section -->
+<div id="threeCardCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <img src="https://indianexpress.com/wp-content/uploads/2019/10/short-girl-dressing-tips.jpg" class="card-img-top" alt="">
+            <div class="card-body text-center">
+              <h5 class="card-title">Women Collection 2023</h5>
+              <button class="btn btn-primary" routerLink="/view" [queryParams]="{ gender: 'Female', title: 'Women Collection', type: 'collection' }">Shop Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card">
+            <img src="https://www.shutterstock.com/image-photo/fashion-shot-man-beige-shirt-260nw-2443171017.jpg" class="card-img-top" alt="">
+            <div class="card-body text-center">
+              <h5 class="card-title">Men Collection 2023</h5>
+              <button class="btn btn-primary" routerLink="/view" [queryParams]="{ gender: 'Male', title: 'Men Collection', type: 'collection' }">Shop Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <img src="assets/newwomwn.png" class="card-img-top" alt="">
+            <div class="card-body text-center">
+              <h5 class="card-title">Women Collection 2024</h5>
+              <button class="btn btn-primary" routerLink="/view" [queryParams]="{ gender: 'Female', title: 'Women Collection', type: 'collection' }">Shop Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card">
+            <img src="assets/newmen.jpg" class="card-img-top" alt="">
+            <div class="card-body text-center">
+              <h5 class="card-title">Men Collection 2024</h5>
+              <button class="btn btn-primary" routerLink="/view" [queryParams]="{ gender: 'Male', title: 'Men Collection', type: 'collection' }">Shop Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#threeCardCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#threeCardCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<section class="section-title">
+  <span class="background-number">01</span>
+  <h2>— Best Selling —</h2>
+</section>
+<p style="text-align: center;">Exclusive products have just arrived, Check them out</p>
+
+<!-- Product Grid -->
+<div class="product-grid">
+  <div *ngFor="let product of displayedProducts" class="product-card">
+    <div class="product-image" (click)="goToDetail(product)">
+      <img [src]="product.image" alt="{{ product.title || product.name }}">
+    </div>
+    <div class="product-info">
+      <h3 class="product-title">{{ product.title || product.name }}</h3>
+      <div class="price-actions-row">
+        <span class="product-price">${{ product.price }}</span>
+        <div class="product-actions">
+         <button class="icon-button" 
+        [ngClass]="{'text-danger': isInWishlist(product)}"
+        title="Add to Wishlist" 
+        (click)="handleAddToWishlist(product)">
+  <i class="fas fa-heart"></i>
+</button>
+
+
+          <button class="icon-button" title="Add to Cart" (click)="handleAddToCart(product)">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="add-button" 
+        routerLink="/view" 
+        [queryParams]="{ type: 'collection', title: 'All Products' }">
+  View All
+</button>
+
+<!-- New Arrivals Section -->
+<section class="new-arrivals-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div id="newArrivalsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="d-flex gap-4 justify-content-center flex-wrap">
+                <div class="image-card"><img src="assets/child.jpg" alt="Image 1"></div>
+                <div class="image-card"><img src="assets/pexels-photo-1778412.jpeg" alt="Image 4"></div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="d-flex gap-4 justify-content-center flex-wrap">
+                <div class="image-card"><img src="assets/Floral-blouse-by-Doen.webp" alt="Image 3"></div>
+                <div class="image-card"><img src="assets/dres-classic-frotte-meski-02-1200x1601.jpeg" alt="Image 2"></div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#newArrivalsCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#newArrivalsCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-area">
+        <div class="shop-now-wrapper">
+          <button class="btn shop-now-btn" routerLink="/view" [queryParams]="{ type: 'product', title: 'SHOP NOW' }">
+            <i class="fas fa-shopping-cart"></i> SHOP NOW
+          </button>
+        </div>
+        <p class="new-label">NEW ARRIVALS</p>
+        <h1 class="big-text">JUST <br> FOR <span class="highlight">YOU</span></h1>
+        <div class="cta-buttons">
+          <button class="btn black-btn">
+            <div>FOR ONLINE</div>
+            <div class="small">ORDER</div>
+          </button>
+          <button class="btn pink-btn">
+            <div>30%</div>
+            <div class="small">OFF</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-title">
+  <span class="background-number">02</span>
+  <h2>— Main Categories —</h2>
+</section>
+<h2 style="text-align: center;">Our Special</h2>
+<div class="grid">
+  <div *ngFor="let c of collection" class="cards" (click)="goToDetail(c)">
+    <img [src]="c.image" alt="{{c.title}}">
+    <h3>{{c.title}}</h3>
+    <div class="bottom-row">
+      <span class="price">${{c.price}}</span>
+    </div>
+  </div>
+</div>
+
+<div class="offer-banner">
+  <div class="overlay"></div>
+  <div class="banner-content container">
+    <div class="text-area">
+      <h3 class="limited-offer">LIMITED TIME OFFER <span class="highlight">50% OFF</span></h3>
+      <h1 class="collection">SUMMER COLLECTION</h1>
+      <button class="shop-btn" routerLink="/view" [queryParams]="{ type: 'product', title: 'SUMMER COLLECTION' }">
+        <i class="fas fa-shopping-cart"></i> SHOP NOW
+      </button>
+
+      <div class="countdown" *ngIf="!isExpired">
+        <span>{{ days }}d</span> :
+        <span>{{ hours }}h</span> :
+        <span>{{ minutes }}m</span> :
+        <span>{{ seconds }}s</span>:
+      </div>
+      <div class="expired-text" *ngIf="isExpired">
+        OFFER EXPIRED
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section-title">
+  <span class="background-number">03</span>
+  <h2>— Top Brands —</h2>
+</section>
+<div class="logos">
+  <div class="logo-card"><img src="assets/b07849499752e1c02ac4ada8840014c8.png" alt="Minimal" /></div>
+  <div class="logo-card"><img src="assets/obp60d4f2a2e343bf99021b988938142218.png" alt="Vintage Design" /></div>
+  <div class="logo-card"><img src="assets/52ta3f68e32e30824ba20e63c57d98c5ad3.png" alt="AE Logo" /></div>
+  <div class="logo-card"><img src="assets/66feff9c12ed8bc3e23ea1565e51e770.png" alt="Fania" /></div>
+  <div class="logo-card"><img src="assets/—Pngtree—bride back view abstract lines_6487888.png" alt="Y Logo" /></div>
+  <div class="logo-card"><img src="assets/—Pngtree—stylish business logo template branding_14132673.png" alt="HM" /></div>
+</div>
+
+<section class="section-title">
+  <span class="background-number">04</span>
+  <h2>— New Post —</h2>
+</section>
+<div class="split-layout">
+  <div class="left-big">
+    <img src="assets/pexels-photo-914930.jpeg" alt="Big Left">
+  </div>
+  <div class="right-side">
+    <div class="right-top">
+      <img src="assets/pexels-photo-318236.jpeg" alt="Right Top">
+    </div>
+    <div class="right-bottom">
+      <div class="bottom-item">
+        <img src="assets/pexels-photo-974885.jpeg" alt="Bottom 1">
+      </div>
+      <div class="bottom-item">
+        <img src="assets/pexels-photo-264606.jpeg" alt="Bottom 2">
+      </div>
+    </div>
+  </div>
+</div>

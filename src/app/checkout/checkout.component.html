@@ -1,0 +1,11 @@
+<div *ngIf="summary">
+  <h2>Checkout Summary</h2>
+  <p>Subtotal: ₹{{ summary.subtotal }}</p>
+  <p>GST (18%): ₹{{ summary.gstAmount }}</p>
+  <p>Discount: ₹{{ summary.discountAmount }}</p>
+  <h3>Total: ₹{{ summary.total }}</h3>
+</div>
+
+<div *ngIf="!summary">
+  <p>Loading checkout details...</p>
+</div>

@@ -1,0 +1,50 @@
+<div class="login-container">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        formControlName="username"
+        placeholder="Enter your username"
+        class="form-control"
+        type="text"
+      />
+      <div
+        class="error"
+        *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid"
+      >
+        Username is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        class="form-control"
+        type="password"
+      />
+      <div
+        class="error"
+        *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+      >
+        Password is required.
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid" class="btn-submit">
+      Login
+    </button>
+  </form>
+
+  <p *ngIf="message" class="error-message">{{ message }}</p>
+
+  <p class="register-note">
+    Don't have an account?
+    <a routerLink="/register" class="register-link">Register here</a>
+  </p>
+</div>

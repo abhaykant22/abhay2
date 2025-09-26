@@ -1,0 +1,82 @@
+.top-navbar {
+ background-color: #363535;
+  color: #ffffff;
+  font-size: 20px; /* Bigger text */
+  padding: 15px 30px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, sans-serif;
+ display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left, .center, .right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.left .label {
+  font-weight: 500;
+}
+
+fa-icon {
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+fa-icon:hover {
+  color: #ccc;
+}
+
+.right {
+  gap: 2rem;
+}
+
+.right .track {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.lang-currency {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.language-select {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.currency {
+  color: #666;
+}
+
+
+.right .track a{
+  color:#fff;
+  text-decoration: none;
+}
+
+
+.left a {
+  margin-right: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.left a:hover {
+  color: #007bff; /* change color on hover */
+}

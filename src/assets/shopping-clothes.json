@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Spring",
+    "price": 120,
+    "originalPrice": 160,
+    "description": "Lightweight spring outfit perfect for warm days and casual outings.",
+    "rating": 4,
+    "sizes": ["Small", "Medium", "Large", "X-Large"],
+    "img": "assets/pexels-photo-28580373.jpeg",
+    "category": "men"
+  },
+  {
+    "id": 2,
+    "name": "Classic Watch",
+    "price": 120,
+    "originalPrice": 150,
+    "description": "Elegant timepiece with a genuine leather strap and sleek finish.",
+    "rating": 4,
+    "sizes": ["One Size"],
+    "img": "assets/watch.avif",
+    "category": "men"
+  },
+  {
+    "id": 3,
+    "name": "Classic Spring",
+    "price": 110,
+    "originalPrice": 145,
+    "description": "Chic dress ideal for brunches and sunny days with floral details.",
+    "rating": 5,
+    "sizes": ["Small", "Medium", "Large", "X-Large"],
+    "img": "assets/women.jpg",
+    "category": "women"
+  },
+  {
+    "id": 4,
+    "name": "Classic Spring",
+    "price": 140,
+    "originalPrice": 170,
+    "description": "Comfortable frotte set for men, combining style with function.",
+    "rating": 4,
+    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
+    "img": "assets/dres-classic-frotte-meski-02-1200x1601.jpeg",
+    "category": "men"
+  },
+  {
+    "id": 5,
+    "name": "Classic Kids Spring",
+    "price": 90,
+    "originalPrice": 130,
+    "description": "Fun and playful spring outfit for kids, great for any occasion.",
+    "rating": 5,
+    "sizes": ["Small", "Medium", "Large"],
+    "img": "assets/child.jpg",
+    "category": "children"
+  },
+  {
+    "id": 6,
+    "name": "Classic Women Spring",
+    "price": 34.99,
+    "originalPrice": 160.72,
+    "description": "Cute and comfortable summer wear for women with playful patterns.",
+    "rating": 5,
+    "sizes": ["Small", "Medium", "Large", "X-Large", "XX-Large"],
+    "img": "assets/Floral-blouse-by-Doen.webp",
+    "category": "women"
+  },
+  {
+    "id": 7,
+    "name": "Classic Spring",
+    "price": 150,
+    "originalPrice": 200,
+    "description": "Modern and minimalist blazer perfect for formal occasions.",
+    "rating": 4,
+    "sizes": ["Medium", "Large", "X-Large"],
+    "img": "assets/pexels-photo-914930.jpeg",
+    "category": "women"
+  },
+  {
+    "id": 8,
+    "name": "Classic Kepi",
+    "price": 40,
+    "originalPrice": 60,
+    "description": "Trendy kepi cap made with durable fabric and stylish design.",
+    "rating": 3,
+    "sizes": ["One Size"],
+    "img": "assets/2_c3cd64f5-fe49-47a5-9cd7-96487c6c128f.webp",
+    "category": "women"
+  },
+  {
+    "id": 9,
+    "name": "Classic Man",
+    "price": 140,
+    "originalPrice": 180,
+    "description": "Stylish casual outfit for men with premium fabric.",
+    "rating": 4,
+    "sizes": ["Medium", "Large", "X-Large", "XX-Large"],
+    "img": "assets/trendy-spring-fashion-style.jpg",
+    "category": "men"
+  },
+  {
+    "id": 10,
+    "name": "Classic Women",
+    "price": 110,
+    "originalPrice": 150,
+    "description": "Beautiful floral dress perfect for spring and summer events.",
+    "rating": 5,
+    "sizes": ["Small", "Medium", "Large", "X-Large"],
+    "img": "assets/shopping.webp",
+    "category": "women"
+  },
+  {
+    "id": 11,
+    "name": "Classic Man",
+    "price": 130,
+    "originalPrice": 170,
+    "description": "Versatile outfit for men suitable for any occasion.",
+    "rating": 4,
+    "sizes": ["Medium", "Large", "X-Large"],
+    "img": "assets/301517110_441918407990806_7783140351960506276_n.jpg",
+    "category": "men"
+  },
+  {
+    "id": 12,
+    "name": "Classic Child",
+    "price": 85,
+    "originalPrice": 120,
+    "description": "Adorable children's wear with fun patterns and bright colors.",
+    "rating": 5,
+    "sizes": ["Small", "Medium", "Large"],
+    "img": "assets/child.jpeg",
+    "category": "children"
+  }
+]

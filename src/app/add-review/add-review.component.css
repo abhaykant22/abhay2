@@ -1,0 +1,61 @@
+.add-review-container {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+.add-review-container h2 {
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.add-review-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+}
+
+.add-review-container select,
+.add-review-container textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border: 1.8px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  resize: vertical;
+  transition: border-color 0.3s ease;
+}
+
+.add-review-container select:focus,
+.add-review-container textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.add-review-container button {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-review-container button:disabled {
+  background-color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+.add-review-container button:hover:not(:disabled) {
+  background-color: #0056b3;
+}

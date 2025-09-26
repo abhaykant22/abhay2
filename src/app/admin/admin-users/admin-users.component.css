@@ -1,0 +1,22 @@
+/* Center icon inside button */
+button.btn i.fas {
+  pointer-events: none;
+}
+
+/* Optional: Add a smooth hover effect */
+button.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: #fff;
+  transition: 0.2s ease-in-out;
+}
+
+/* Optional: Reduce padding for icon-only button */
+button.btn-outline-danger.btn-sm {
+  padding: 4px 6px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}

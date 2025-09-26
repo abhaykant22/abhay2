@@ -1,0 +1,150 @@
+/* Container */
+.cart-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Header */
+.cart-container h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #212121;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+/* Each item */
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.item-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+/* Details */
+.item-details {
+  flex: 1;
+}
+
+.item-details h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 8px;
+  color: #212121;
+}
+
+.item-details p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: #388e3c; /* Flipkart-style price green */
+  font-weight: 600;
+}
+
+/* Quantity controls */
+.quantity-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.quantity-controls button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #c2c2c2;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.quantity-controls button:hover {
+  background: #f5f5f5;
+}
+
+/* Remove button */
+.item-remove {
+  margin-left: auto;
+}
+
+.item-remove button {
+  background: transparent;
+  border: none;
+  color: #878787;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.item-remove button:hover {
+  color: #e53935;
+}
+
+/* Cart footer */
+.cart-footer {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 2px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-footer h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #212121;
+}
+
+.checkout {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: green;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.checkout:hover {
+  background: rgb(3, 165, 3);
+}
+
+/* Empty cart */
+.empty-message {
+  text-align: center;
+  margin: 80px 0;
+  color: #999;
+}
+
+.empty-message h3 {
+  margin-top: 20px;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.empty-message p {
+  font-size: 1rem;
+  color: #757575;
+}

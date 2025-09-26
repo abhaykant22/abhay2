@@ -1,0 +1,57 @@
+<div class="heading-actions d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Product List</h3>
+  <button (click)="goToAddProduct()" class="btn btn-primary">
+    <i class="fas fa-plus"></i> Add Product
+  </button>
+</div>
+
+<table *ngIf="products.length" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+       class="table table-bordered table-hover">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Category</th>
+      <th>Gender</th>
+      <th>Image</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let product of products; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ product.name }}</td>
+      <td>₹{{ product.price }}</td>
+      <td>{{ product.category }}</td>
+      <!-- Gender column with fallback -->
+      <td>{{ product.gender || 'Not specified' }}</td>
+      <td>
+        <img [src]="product.image" *ngIf="product.image" style="height: 50px;" />
+      </td>
+      <td>
+        <input 
+          type="checkbox" 
+          [checked]="product.active" 
+          (change)="toggleStatus(product)"
+          title="Toggle Active Status"
+        />
+        <span class="ms-2">{{ product.active ? 'Active' : 'Inactive' }}</span>
+      </td>
+      <td>
+        <button (click)="goToEditProduct(product.id)" class="btn btn-primary btn-sm me-1">
+          <i class="fas fa-edit"></i>
+        </button>
+        <button (click)="deleteProduct(product.id)" class="btn btn-danger btn-sm">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Show message if no products -->
+<div *ngIf="!products.length" class="alert alert-info mt-3">
+  No products found.
+</div>

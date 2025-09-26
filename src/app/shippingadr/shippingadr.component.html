@@ -1,0 +1,95 @@
+<h1>Add Shipping Address</h1>
+
+<form #addressForm="ngForm" (ngSubmit)="saveAddress(addressForm)" class="address-form">
+
+  <div class="row">
+    <input type="text" placeholder="Full Name" [(ngModel)]="shippingInfo.name" name="name"
+      required minlength="3" maxlength="50" pattern="^[A-Za-z ]+$" #name="ngModel" />
+    <div class="error" *ngIf="name.invalid && (name.touched || addressForm.submitted)">
+      <small *ngIf="name.errors?.['required']">Name is required</small>
+      <small *ngIf="name.errors?.['pattern']">Only alphabets allowed</small>
+      <small *ngIf="name.errors?.['minlength']">Minimum 3 characters</small>
+    </div>
+
+    <input type="text" placeholder="Phone" [(ngModel)]="shippingInfo.phone" name="phone"
+      required pattern="^[0-9]{10}$" maxlength="10" #phone="ngModel" />
+    <div class="error" *ngIf="phone.invalid && (phone.touched || addressForm.submitted)">
+      <small *ngIf="phone.errors?.['required']">Phone is required</small>
+      <small *ngIf="phone.errors?.['pattern']">Must be 10 digits only</small>
+    </div>
+  </div>
+
+  <input type="text" placeholder="Address Line 1" [(ngModel)]="shippingInfo.address_line1" name="address_line1"
+    required minlength="5" #addr1="ngModel" />
+  <div class="error" *ngIf="addr1.invalid && (addr1.touched || addressForm.submitted)">
+    <small *ngIf="addr1.errors?.['required']">Address Line 1 is required</small>
+    <small *ngIf="addr1.errors?.['minlength']">Minimum 5 characters</small>
+  </div>
+
+  <input type="text" placeholder="Address Line 2" [(ngModel)]="shippingInfo.address_line2" name="address_line2" />
+
+  <div class="row">
+    <input type="text" placeholder="City" [(ngModel)]="shippingInfo.city" name="city" required pattern="^[A-Za-z ]+$" #city="ngModel" />
+    <div class="error" *ngIf="city.invalid && (city.touched || addressForm.submitted)">
+      <small *ngIf="city.errors?.['required']">City is required</small>
+      <small *ngIf="city.errors?.['pattern']">Only alphabets allowed</small>
+    </div>
+
+    <input type="text" placeholder="State" [(ngModel)]="shippingInfo.state" name="state" required pattern="^[A-Za-z ]+$" #state="ngModel" />
+    <div class="error" *ngIf="state.invalid && (state.touched || addressForm.submitted)">
+      <small *ngIf="state.errors?.['required']">State is required</small>
+      <small *ngIf="state.errors?.['pattern']">Only alphabets allowed</small>
+    </div>
+  </div>
+
+  <div class="row">
+    <input type="text" placeholder="Postal Code" [(ngModel)]="shippingInfo.postal_code" name="postal_code"
+      required pattern="^[0-9]{6}$" maxlength="6" #postal="ngModel" />
+    <div class="error" *ngIf="postal.invalid && (postal.touched || addressForm.submitted)">
+      <small *ngIf="postal.errors?.['required']">Postal code is required</small>
+      <small *ngIf="postal.errors?.['pattern']">Must be 6 digits only</small>
+    </div>
+
+    <input type="text" placeholder="Country" [(ngModel)]="shippingInfo.country" name="country"
+      required pattern="^[A-Za-z ]+$" #country="ngModel" />
+    <div class="error" *ngIf="country.invalid && (country.touched || addressForm.submitted)">
+      <small *ngIf="country.errors?.['required']">Country is required</small>
+      <small *ngIf="country.errors?.['pattern']">Only alphabets allowed</small>
+    </div>
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" [(ngModel)]="shippingInfo.is_default" name="is_default" />
+    Set as Default
+  </label>
+
+  <div class="form-buttons">
+    <button type="submit">{{ editingAddressId ? 'Update Address' : 'Add Address' }}</button>
+    <button type="button" (click)="resetForm(addressForm)" class="secondary-btn">Reset</button>
+  </div>
+</form>
+
+
+<div *ngFor="let addr of addresses" class="address-card">
+  <label class="address-label">
+    <!-- <input type="radio" name="selectedAddress" [value]="addr.id" [(ngModel)]="selectedAddressId"
+           (change)="selectAddress(addr)" /> -->
+<input type="radio"
+       name="selectedAddress"
+       [value]="addr.id"
+       [(ngModel)]="selectedAddressId"
+       (change)="selectAddress(addr.id)" />
+    
+           <div class="address-info">
+      <span class="name-phone">{{ addr.name }} - {{ addr.phone }}</span>
+      <span class="full-address">
+        {{ addr.address_line1 }}, {{ addr.address_line2 }}, {{ addr.city }}, {{ addr.state }} - {{ addr.postal_code }} ({{ addr.country }})
+      </span>
+    </div>
+    <span *ngIf="addr.is_default" class="default-label">Default</span>
+  </label>
+  <div class="card-buttons">
+    <button type="button" (click)="editAddress(addr)">Edit</button>
+    <button type="button" (click)="deleteAddress(addr.id)" class="secondary-btn">Delete</button>
+  </div>
+</div>

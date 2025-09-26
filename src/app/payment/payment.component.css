@@ -1,0 +1,229 @@
+/* Full wrapper with gradient */
+.payment-wrapper {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #f9f9f9, #e3f2fd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Page layout */
+.payment-page {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  height: 90vh;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Shared styles */
+.title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Left Panel */
+.left-panel {
+  flex: 1;
+  padding: 40px;
+  background: #fdfdfd;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #eee;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.option-card {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 14px 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.option-card:hover {
+  background: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.option-card input[type="radio"] {
+  accent-color: #2196f3;
+  transform: scale(1.2);
+}
+
+/* Pay Button */
+.pay-btn {
+  margin-top: 30px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
+}
+
+.pay-btn:hover {
+  background: linear-gradient(135deg, #1976d2, #0d47a1);
+  transform: translateY(-2px);
+}
+
+/* Right Panel */
+.right-panel {
+  flex: 1;
+  padding: 40px;
+  background: #fafcff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-box {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+.price-row.total {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.free {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.offers h4 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #444;
+}
+
+.offers ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.offers li {
+  margin: 6px 0;
+  color: #555;
+}
+
+.view-all {
+  display: inline-block;
+  margin-top: 10px;
+  color: #1976d2;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Confirmation */
+.confirmation-card {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-content {
+  text-align: center;
+  background: white;
+  padding: 50px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.confirmed {
+  color: #4caf50;
+  margin: 15px 0;
+}
+
+.back-home-btn {
+  margin-top: 20px;
+  padding: 14px 24px;
+  background: #2196f3;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-home-btn:hover {
+  background: #1976d2;
+  transform: scale(1.05);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+.option-card {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 14px 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.option-card:hover {
+  background: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.option-card input[type="radio"] {
+  accent-color: #2196f3;
+  transform: scale(1.2);
+}
+
+.pay-logo {
+  width: 40px;
+  height: auto;
+  object-fit: contain;
+}

@@ -1,0 +1,48 @@
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo & Contact Info -->
+  <div class="footer-section logo-section">
+  <!-- Make the entire logo clickable -->
+  <div class="footer-logo" [routerLink]="['/']" style="cursor: pointer;">
+    <div class="logo-circle">H</div>
+    <div class="logo-text">
+      <h3>HEXASHOP</h3>
+      <span>ONLINE SHOPPING</span>
+    </div>
+  </div>
+      <p><strong>Address:</strong> Lahore Road, Sheikhupura</p>
+      <p><strong>Email:</strong> example@gmail.com</p>
+      <p><strong>Phone:</strong> 0092 356 3656210</p>
+    </div>
+
+    <!-- Shopping Categories -->
+    <div class="footer-section">
+      <h5>Shopping and Categories</h5>
+      <ul>
+       <li (click)="filterProducts('men')">Men Collection</li>
+        <li (click)="filterProducts('women')">Women Collection</li>
+      </ul>
+    </div>
+
+    <!-- Useful Links -->
+    <div class="footer-section">
+      <h5>Useful Links</h5>
+      <ul>
+        <li><a [routerLink]="['/']">Homepage</a></li>
+        <li><a [routerLink]="['/about']">About Us</a></li>
+        <li><a [routerLink]="['/contact']">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Help & Information -->
+    <div class="footer-section">
+      <h5>Help & Information</h5>
+      <ul>
+        <!-- <li><a [routerLink]="['/shipping']">Shipping</a></li> -->
+        <li><a [routerLink]="['/orders']">Tracking Id</a></li>
+      </ul>
+    </div>
+
+  </div>
+</footer>

@@ -1,0 +1,52 @@
+<h2 class="section-title">{{ pageTitle }}</h2>
+
+<!-- ✅ Show search term if searching -->
+<div *ngIf="searchQuery" class="search-header">
+  <h3>Search Results for "{{ searchQuery }}"</h3>
+</div>
+
+<!-- ✅ Show "No results" message -->
+<div *ngIf="noResults" class="no-results">
+  <p>❌ No products available or invalid search.</p>
+</div>
+
+<!-- ✅ Only show products if results exist -->
+<div class="product-grid" *ngIf="!noResults">
+  <div *ngFor="let product of displayedProducts" class="product-card">
+    <div class="product-image" (click)="goToDetail(product)">
+      <img [src]="product.image" alt="{{ product.title || product.name }}">
+    </div>
+    <div class="product-info">
+      <h3 class="product-title">{{ product.title || product.name }}</h3>
+      <div class="price-actions-row">
+        <span class="product-price">${{ product.price }}</span>
+        <div class="product-actions">
+          <button class="icon-button" 
+        [ngClass]="{'text-danger': isInWishlist(product)}"
+        title="Add to Wishlist" 
+        (click)="handleAddToWishlist(product)">
+  <i class="fas fa-heart"></i>
+</button>
+          <button class="icon-button" title="Add to Cart" (click)="handleAddToCart(product)">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading indicator -->
+<div *ngIf="isLoading" class="loading-spinner"></div>
+
+<!-- Pagination -->
+<div class="pagination" *ngIf="totalPages > 1 && !noResults">
+  <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+  <button 
+    *ngFor="let page of [].constructor(totalPages); let i = index"
+    (click)="changePage(i + 1)"
+    [class.active]="currentPage === (i + 1)">
+    {{ i + 1 }}
+  </button>
+  <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+</div>

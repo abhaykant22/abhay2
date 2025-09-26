@@ -1,0 +1,12 @@
+<nav class="admin-navbar">
+  <div class="brand">Hexa Shop</div>
+  <div class="profile" (click)="toggleDropdown()">
+    <i class="fas fa-user-circle"></i>
+
+    <div class="dropdown" *ngIf="dropdownVisible">
+      <a (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </div>
+</nav>

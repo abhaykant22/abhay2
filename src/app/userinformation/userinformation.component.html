@@ -1,0 +1,110 @@
+<div class="profile-container">
+
+  <!-- VIEW PROFILE -->
+  <div *ngIf="profile && !isEditing && !isCreating" class="profile-card">
+    
+    <div class="profile-header">
+      <img [src]="profile.avatar || '/assets/default-avatar.png'" alt="User Avatar" class="avatar"
+           (click)="openEditAvatar()">
+      <div class="header-info">
+        <h2>{{ profile.username || 'User Name' }}</h2>
+        <p class="bio">{{ profile.bio || 'Bio not added' }}</p>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <div class="detail-item">
+        <span>Location:</span> {{ profile.location || 'Not Added' }}
+      </div>
+      <div class="detail-item">
+        <span>Gender:</span> {{ profile.gender || 'Not Added' }}
+      </div>
+      <div class="detail-item">
+        <span>Date of Birth:</span> {{ profile.dob | date:'longDate' || 'Not Added' }}
+      </div>
+    </div>
+
+    <div class="profile-social" *ngIf="profile.social_links">
+      <h3>Social Links</h3>
+      <p *ngIf="profile.social_links.linkedin">
+        <a [href]="profile.social_links.linkedin" target="_blank">LinkedIn</a>
+      </p>
+      <p *ngIf="profile.social_links.twitter">
+        <a [href]="profile.social_links.twitter" target="_blank">Twitter</a>
+      </p>
+    </div>
+
+    <div class="profile-actions">
+      <button (click)="openEditProfile()" class="btn edit-btn">Edit Profile</button>
+    </div>
+  </div>
+
+  <!-- CREATE PROFILE -->
+  <div *ngIf="isCreating" class="profile-card form-card">
+    <h2>Create Profile</h2>
+    <form (ngSubmit)="createProfile()">
+      <input [(ngModel)]="profile.bio" name="bio" placeholder="Bio" required>
+      <input [(ngModel)]="profile.location" name="location" placeholder="Location" required>
+      <input [(ngModel)]="profile.gender" name="gender" placeholder="Gender" required>
+      <input [(ngModel)]="profile.dob" name="dob" type="date" required>
+      <input [(ngModel)]="profile.social_links.linkedin" name="linkedin" placeholder="LinkedIn URL">
+      <input [(ngModel)]="profile.social_links.twitter" name="twitter" placeholder="Twitter URL">
+      <button type="submit" class="btn save-btn">Save</button>
+    </form>
+  </div>
+
+  <!-- EDIT FULL PROFILE -->
+  <div *ngIf="isEditing" class="profile-card form-card">
+    <h2>Edit Profile</h2>
+    <form (ngSubmit)="updateProfile()">
+      <input [(ngModel)]="editingProfile.username" name="username" placeholder="Username">
+      <input [(ngModel)]="editingProfile.bio" name="bio" placeholder="Bio">
+      <input [(ngModel)]="editingProfile.location" name="location" placeholder="Location">
+      <input [(ngModel)]="editingProfile.gender" name="gender" placeholder="Gender">
+      <input [(ngModel)]="editingProfile.dob" name="dob" type="date">
+      <input [(ngModel)]="editingProfile.social_links.linkedin" name="linkedin" placeholder="LinkedIn URL">
+      <input [(ngModel)]="editingProfile.social_links.twitter" name="twitter" placeholder="Twitter URL">
+
+      <div class="form-actions">
+        <button type="submit" class="btn save-btn">Update</button>
+        <button type="button" (click)="isEditing = false" class="btn cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+ <!-- EDIT AVATAR MODAL -->
+<div class="modal-backdrop" *ngIf="isEditingAvatar">
+  <div class="modal-content">
+    <h2>Edit Avatar</h2>
+
+    <div class="avatar-preview">
+      <img [src]="editingAvatar.avatar || profile.avatar || '/assets/default-avatar.png'" alt="Avatar Preview">
+    </div>
+
+    <input type="file" accept="image/*" (change)="onFileSelected($event)" class="file-input">
+
+    <div class="form-actions">
+      <button type="button" class="btn save-btn" (click)="saveAvatar()" [disabled]="!editingAvatar.avatar">Save</button>
+      <button type="button" class="btn cancel-btn" (click)="isEditingAvatar = false">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- FAQs Section -->
+  <div class="faq-section">
+    <h3>FAQs</h3>
+    <p><strong>What happens when I update my email address (or mobile number)?</strong></p>
+    <p>Your login email id (or mobile number) changes, likewise. You'll receive all your account related communication on your updated email address (or mobile number).</p>
+
+    <p><strong>When will my Flipkart account be updated with the new email address (or mobile number)?</strong></p>
+    <p>It happens as soon as you confirm the verification code sent to your email (or mobile) and save the changes.</p>
+
+    <p><strong>What happens to my existing Flipkart account when I update my email address (or mobile number)?</strong></p>
+    <p>Updating your email address (or mobile number) doesn't invalidate your account. Your account remains fully functional. You'll continue seeing your Order history, saved information and personal details.</p>
+
+    <p><strong>Does my Seller account get affected when I update my email address?</strong></p>
+    <p>Flipkart has a 'single sign-on' policy. Any changes will reflect in your Seller account also.</p>
+  </div>
+
+</div>

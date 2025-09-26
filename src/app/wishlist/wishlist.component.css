@@ -1,0 +1,137 @@
+/* Container */
+.wishlist-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Title */
+.wishlist-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #212121;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* Empty state */
+.empty-wishlist {
+  text-align: center;
+  padding: 60px 0;
+  color: #757575;
+  font-size: 1.1rem;
+}
+
+/* Wishlist list */
+.wishlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Each item */
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  transition: box-shadow 0.2s;
+}
+
+.wishlist-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Image */
+.wishlist-item .item-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: #fafafa;
+  flex-shrink: 0;
+  margin-right: 20px;
+}
+
+/* Details */
+.item-details {
+  flex: 1;
+}
+
+.item-name {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+  color: #212121;
+}
+
+.item-price {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #388e3c; /* Flipkart green for price */
+  margin: 0;
+}
+
+/* Actions */
+.item-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.item-actions .btn {
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.item-actions .btn.remove {
+  background: #f5f5f5;
+  color: #e53935;
+}
+
+.item-actions .btn.remove:hover {
+  background: #fbeaea;
+}
+
+.item-actions .btn.move {
+  background: green;
+  color: #fff;
+}
+
+.item-actions .btn.move:hover {
+  background: rgb(2, 156, 2);
+}
+
+/* Clear wishlist button */
+.clear-wishlist {
+  margin-top: 20px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #2874f0;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.clear-wishlist:hover {
+  background: #0d5fe9;
+}

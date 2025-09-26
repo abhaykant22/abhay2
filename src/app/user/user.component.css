@@ -1,0 +1,161 @@
+/* Container */
+.container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f3f4f6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden; /* Prevents container scroll */
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: #1f2937;
+  color: white;
+  padding: 20px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;       /* Full viewport height */
+  position: sticky;    /* Sidebar stays fixed on scroll */
+  top: 0;
+  overflow-y: auto;    /* Scroll inside sidebar if content exceeds height */
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+}
+
+/* User Info */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+  text-decoration: none; /* ✅ Remove underline */
+  cursor: pointer;  
+}
+
+.user-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 2px solid #ffffff;
+}
+
+.user-info .username {
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  word-wrap: break-word; /* Handle long usernames */
+  color: #fff;
+}
+
+/* Menu Sections */
+.menu .section {
+  margin-bottom: 25px;
+}
+
+.menu h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ccc;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.menu h4 i {
+  margin-right: 8px;
+  color: goldenrod;
+}
+
+/* Menu Items */
+.menu ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.menu ul li {
+  margin-bottom: 8px;
+}
+
+.menu ul li a {
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.menu ul li a i {
+  margin-right: 10px;
+  font-size: 12px;
+}
+
+.menu ul li a:hover {
+  background-color: #3498db;
+  color: #fff;
+}
+
+/* Logout Button */
+.logout {
+  margin-top: auto; /* Push logout to bottom */
+}
+
+.logout a {
+  display: flex;
+  align-items: center;
+  color: #e74c3c;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.logout a i {
+  margin-right: 10px;
+}
+
+.logout a:hover {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+/* Main Content */
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #f3f4f6;
+  overflow-y: auto; /* Makes main content scrollable */
+  height: 100vh;    /* Fill remaining height */
+}
+
+/* Hide scrollbar for Chrome, Safari, Edge */
+.sidebar::-webkit-scrollbar,
+.main-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+.sidebar {
+  scrollbar-width: none; /* Firefox */
+}
+
+.main-content {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Optional: hide for IE/Edge */
+.sidebar {
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.main-content {
+  -ms-overflow-style: none; /* IE and Edge */
+}
+

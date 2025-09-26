@@ -1,0 +1,215 @@
+/* Base Layout */
+.admin-dashboard {
+  display: flex;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #f7f8fc;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.power-icon {
+  font-size: 28px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.nav-links a {
+  display: block;
+  padding: 10px 15px;
+  margin: 8px 0;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #555;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  background: #eef1ff;
+  color: #2f5fff;
+}
+
+.support-box {
+  margin-top: auto;
+  font-size: 12px;
+}
+
+.connect-btn {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: #2f5fff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  background: #fff;
+  padding: 20px 30px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.revenue h2 {
+  margin: 0;
+}
+
+.revenue .green {
+  color: green;
+  font-size: 14px;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.card {
+  flex: 1;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+.shipped {
+  background: #2f5fff;
+}
+
+.pending {
+  background: #e74c3c;
+}
+
+.new {
+  background: #a55eea;
+}
+
+.card h1 {
+  margin-top: 5px;
+}
+
+/* Mid section */
+.mid-section {
+  display: flex;
+  margin-top: 30px;
+  gap: 20px;
+}
+
+.inbox,
+.trend {
+  background: #f7f8fc;
+  border-radius: 10px;
+  padding: 20px;
+  flex: 1;
+}
+
+.inbox-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.inbox-item {
+  margin-bottom: 10px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.trend-graph {
+  background: #e1e6ff;
+  height: 140px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+}
+
+/* Activity */
+.activity-section {
+  margin-top: 30px;
+  background: #f7f8fc;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.activity-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.activity-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.dot.blue {
+  background: blue;
+}
+
+.dot.red {
+  background: red;
+}
+
+.dot.green {
+  background: green;
+}
+
+.dot.gray {
+  background: gray;
+}
+
+.tag {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  color: white;
+}
+
+.tag.urgent {
+  background: #f39c12;
+}
+
+.tag.new {
+  background: #2ecc71;
+}
+
+.tag.default {
+  background: #95a5a6;
+}

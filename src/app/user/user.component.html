@@ -1,0 +1,48 @@
+<div class="container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <!-- User Info -->
+    <!-- User Info -->
+<!-- User Info -->
+<a [routerLink]="['userinfo']" class="user-info">
+  <img [src]="avatar" alt="User profile picture" class="user-icon">
+  <div class="username">{{ username }}</div>
+</a>
+
+
+
+    <!-- Menu -->
+    <nav class="menu">
+      <section class="section">
+        <h4><i class="fas fa-box"></i> <span>My Orders</span></h4>
+        <ul>
+          <li><a routerLink="myorders"><i class="fas fa-chevron-right"></i> View Orders</a></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h4><i class="fas fa-user-cog"></i> <span>Account Settings</span></h4>
+        <ul>
+          <li><a routerLink="userinfo"><i class="fas fa-chevron-right"></i> Profile Information</a></li>
+          <li><a routerLink="shippingadr"><i class="fas fa-chevron-right"></i> Manage Address</a></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h4><i class="fas fa-star"></i> <span>My Stuff</span></h4>
+        <ul>
+          <li><a routerLink="wishlist"><i class="fas fa-chevron-right"></i> My Wishlist</a></li>
+        </ul>
+      </section>
+
+      <div class="logout">
+        <a (click)="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main content next to sidebar -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

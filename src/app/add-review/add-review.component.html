@@ -1,0 +1,14 @@
+<div class="add-review-container">
+  <h2>Add Your Review</h2>
+
+  <label for="rating">Rating:</label>
+  <select id="rating" [(ngModel)]="rating" name="rating" required>
+    <option value="" disabled selected>Select rating</option>
+    <option *ngFor="let r of [1, 2, 3, 4, 5]" [value]="r">{{ r }}</option>
+  </select>
+
+  <label for="comment">Comment:</label>
+  <textarea id="comment" [(ngModel)]="comment" name="comment" rows="5" placeholder="Write your review here..." required></textarea>
+
+  <button (click)="submitReview()" [disabled]="rating === 0 || !comment.trim()">Submit Review</button>
+</div>

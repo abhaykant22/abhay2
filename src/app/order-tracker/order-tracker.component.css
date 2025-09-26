@@ -1,0 +1,95 @@
+/* Container styling */
+.order-tracker-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #333;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #444;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 5px;
+}
+
+/* Table wrapper for horizontal scroll */
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 40px;
+}
+
+/* DataTables table styles */
+table.dataTable {
+  width: 100% !important;
+  border-collapse: collapse;
+}
+
+table.dataTable thead th {
+  background-color: #f5f5f5;
+  color: #333;
+  font-weight: 600;
+  text-align: center;
+}
+
+table.dataTable tbody td {
+  vertical-align: middle;
+  text-align: center;
+  padding: 8px;
+}
+
+table.dataTable tbody img {
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+/* Buttons */
+button.btn {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.btn-danger {
+  background-color: #e74c3c;
+  border: none;
+  color: #fff;
+}
+
+button.btn-success {
+  background-color: #27ae60;
+  border: none;
+  color: #fff;
+}
+
+button.btn-primary {
+  background-color: #3498db;
+  border: none;
+  color: #fff;
+}
+
+button.btn:hover {
+  opacity: 0.85;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  table.dataTable th,
+  table.dataTable td {
+    font-size: 0.85rem;
+    padding: 6px;
+  }
+
+  button.btn {
+    padding: 3px 8px;
+    font-size: 0.8rem;
+  }
+}

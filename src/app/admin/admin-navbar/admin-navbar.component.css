@@ -1,0 +1,84 @@
+/* .admin-navbar {
+  height: 60px;
+  background-color: whitesmoke;
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.profile i {
+  font-size: 26px;
+  cursor: pointer;
+} */
+
+/* Navbar styling */
+.admin-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  padding: 10px 20px;
+  color: white;
+  position: relative;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Profile icon */
+.profile {
+  position: relative;
+  cursor: pointer;
+}
+
+.profile i {
+  font-size: 28px;
+  color: white;
+}
+
+/* Dropdown menu */
+.dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background-color:slategray;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 130px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+/* Dropdown link */
+.dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  transition: background-color 0.2s;
+}
+
+/* Hover effect */
+/* .dropdown a:hover {
+  background-color:black;
+  color: #000;
+} */

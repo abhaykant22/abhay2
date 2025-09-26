@@ -1,0 +1,117 @@
+<div *ngIf="loading">
+  <p>Loading order details...</p>
+</div>
+
+<div *ngIf="!loading && error">
+  <p style="color: red; font-weight: 500;">{{ error }}</p>
+</div>
+
+<div *ngIf="!loading && order" class="order-detail-container">
+  <h2>Order Details</h2>
+
+  <!-- Product Info -->
+  <div class="product-info" style="display:flex; gap: 20px; margin-bottom: 20px;">
+    <img [src]="order.productImage || 'assets/no-image.png'" alt="Product" width="150" height="150" style="object-fit:cover;">
+    <div class="details">
+      <h3>{{ order.productName }}</h3>
+      <p><strong>Order Code:</strong> {{ order.orderCode }}</p>
+      <p>Quantity: {{ order.quantity }}</p>
+      <p>Price: ₹{{ order.price }}</p>
+      <p><strong>Total:</strong> ₹{{ totalPrice }}</p>
+      <p>Status: {{ order.status }}</p>
+    </div>
+  </div>
+<!-- Shipping Address Section -->
+<!-- Shipping Address Section -->
+<div class="shipping-address" *ngIf="order.address; else fakeAddress">
+  <h3>Shipping Address</h3>
+  
+  <!-- Short Summary -->
+  <div class="address-summary" (click)="toggleAddress()" style="cursor:pointer;">
+    <p><strong>Name:</strong> {{ order.address.name }}</p>
+    <p><strong>City:</strong> {{ order.address.city }}, {{ order.address.state }}</p>
+    <p class="toggle-text">{{ showFullAddress ? 'Hide full address ▲' : 'Show full address ▼' }}</p>
+  </div>
+
+  <!-- Full Address -->
+  <div class="address-card" *ngIf="showFullAddress">
+    <p><strong>Address:</strong> {{ order.address.address_line1 }}, {{ order.address.address_line2 }}</p>
+    <p><strong>Postal Code:</strong> {{ order.address.postal_code }}</p>
+    <p><strong>Country:</strong> {{ order.address.country }}</p>
+    <p><strong>Phone:</strong> {{ order.address.phone }}</p>
+  </div>
+</div>
+
+<!-- Fake Address Template -->
+
+
+<ng-template #fakeAddress>
+  <div class="shipping-address">
+    <h3>Shipping Address</h3>
+
+    <div class="address-summary">
+      <span class="icon">🏠</span>
+      <span class="address-text">
+        Phase 5 , HE-192, , MOHALI, PUNJAB - 255222 (India)
+      </span>
+    </div>
+
+    <div class="contact-info">
+      <span class="icon">👤</span>
+      <span>Abhay  7697797264</span>
+    </div>
+  </div>
+</ng-template>
+
+
+
+<div class="review-section">
+  <h3>Customer Reviews</h3>
+  <p>Average Rating: ⭐ {{ averageRating.toFixed(1) }}</p>
+
+  <!-- Toggle Review Form -->
+  <button (click)="toggleReviewForm()">
+    {{ showReviewForm ? 'Cancel' : 'Write a Review' }}
+  </button>
+
+  <!-- Review Form -->
+  <div class="review-form" *ngIf="showReviewForm">
+  <label>Your Rating:</label>
+  <div class="star-rating">
+    <span 
+      *ngFor="let star of [1,2,3,4,5]" 
+      (click)="setRating(star)" 
+      (mouseover)="hoverRating = star" 
+      (mouseleave)="hoverRating = 0"
+      [class.filled]="star <= (hoverRating || newReview.rating)">
+      ★
+    </span>
+  </div>
+
+  <label>Your Review:</label>
+  <textarea [(ngModel)]="newReview.comment" placeholder="Share your experience..."></textarea>
+
+  <button (click)="submitReview()">Submit Review</button>
+</div>
+
+
+  <!-- Show Reviews -->
+  <!-- Show Reviews -->
+<div *ngIf="reviews.length > 0; else noReviews">
+  <div *ngFor="let review of reviews" class="review-item">
+    <div class="star-rating">
+      <span 
+        *ngFor="let star of [1,2,3,4,5]" 
+        [class.filled]="star <= review.rating">
+        ★
+      </span>
+    </div>
+    <p>{{ review.comment }}</p>
+  </div>
+</div>
+
+<ng-template #noReviews>
+  <p>No reviews yet. Be the first to review!</p>
+</ng-template>
+
+  

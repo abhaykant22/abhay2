@@ -1,0 +1,89 @@
+<div class="product-detail-page">
+  <div class="product-detail-container">
+
+    <!-- LEFT: BIG IMAGE -->
+    <div class="product-images">
+      <div class="main-image-wrapper">
+        <img 
+          class="main-image" 
+          [src]="product?.image" 
+          [alt]="product?.name"
+          (mousemove)="zoom($event)"
+          (mouseleave)="productImgReset()"
+        />
+      </div>
+    </div>
+
+    <!-- RIGHT: PRODUCT INFO -->
+    <div class="product-info">
+      <h1 class="product-name">{{ product?.name }}</h1>
+
+      <!-- ⭐ RATING & CLICKABLE REVIEWS COUNT -->
+      <div class="stars">
+        <span *ngFor="let star of [].constructor(averageRating)">★</span>
+        <span class="reviews-count" (click)="toggleReviewForm()" style="cursor:pointer; text-decoration:underline;">
+          ({{ reviews.length }} reviews)
+        </span>
+      </div>
+
+      <!-- PRICE -->
+      <div class="product-price">
+        <span class="sale-price">${{ product?.price }}</span>
+        <span *ngIf="product?.originalPrice" class="original-price">${{ product?.originalPrice }}</span>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <p class="product-description">{{ product?.description }}</p>
+
+      <!-- SIZES -->
+      <div class="sizes">
+        <label>Sizes:</label>
+        <div class="size-buttons">
+          <button [class.selected]="selectedSize === 'S'" (click)="selectSize('S')">S</button>
+          <button [class.selected]="selectedSize === 'M'" (click)="selectSize('M')">M</button>
+          <button [class.selected]="selectedSize === 'L'" (click)="selectSize('L')">L</button>
+          <button [class.selected]="selectedSize === 'XL'" (click)="selectSize('XL')">XL</button>
+          <button [class.selected]="selectedSize === 'XXL'" (click)="selectSize('XXL')">XXL</button>
+        </div>
+      </div>
+
+      <!-- QUANTITY -->
+      <div class="quantity-selector">
+        <button (click)="decreaseQuantity()">-</button>
+        <span>{{ quantity }}</span>
+        <button (click)="increaseQuantity()">+</button>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="product-actions">
+        <button class="buy-now-btn" (click)="buynow(product)">Buy Now</button>
+        <button class="add-cart-btn" (click)="handleAddToCart(product)">Add to Cart</button>
+      </div>
+
+      <!-- WRITE REVIEW: only show when toggled -->
+      <div *ngIf="showReviewForm" class="review-section">
+        <button class="write-review-btn" routerLink="/add-review/{{ product?.id }}">
+          Write a Review
+        </button>
+      </div>
+
+      <!-- REVIEWS LIST -->
+      <div class="review-card" *ngFor="let r of reviews">
+        <div class="review-header">
+          <img [src]="r.userImage || 'assets/default-avatar.png'" alt="{{ r.userName }}" class="review-avatar" />
+          <div class="review-user-info">
+            <h3>{{ r.userName }}</h3>
+            <div class="review-stars">
+              <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+                <span [class.filled]="i < r.rating">&#9733;</span>
+              </ng-container>
+            </div>
+          </div>
+          <span class="review-date">{{ r.date | date:'mediumDate' }}</span>
+        </div>
+        <p class="review-text">{{ r.comment }}</p>
+      </div>
+
+    </div>
+  </div>
+</div>

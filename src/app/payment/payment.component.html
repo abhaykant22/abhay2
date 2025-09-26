@@ -1,0 +1,95 @@
+<ng-container *ngIf="!paymentDone; else confirmation">
+  <div class="payment-wrapper">
+    <div class="payment-page">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+        <h2 class="title">💳 Choose Your Payment</h2>
+
+        <div class="payment-options">
+  <!-- Stripe -->
+  <label class="option-card">
+    <input type="radio" name="method" value="stripe" [(ngModel)]="selectedMethod" />
+    <img src="https://lh6.googleusercontent.com/proxy/28UjuiJQJoWPDVZ9tWKYyxFIBGU77kjGTu6qeIJM_XJmLFn7AHPEuE_oXjZ0QHrxfDX8vyGiY06aj5qZop0paPWFnY1_XMqhGd5EYK1WsA" alt="Stripe" class="pay-logo" />
+    <span>Pay with Stripe</span>
+  </label>
+
+  <!-- Razorpay -->
+  <label class="option-card">
+    <input type="radio" name="method" value="razorpay" [(ngModel)]="selectedMethod" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Razorpay_logo.svg" alt="Razorpay" class="pay-logo" />
+    <span>Pay with Razorpay</span>
+  </label>
+
+  <!-- COD -->
+  <label class="option-card">
+    <input type="radio" name="method" value="cod" [(ngModel)]="selectedMethod" />
+    <img src="https://cdn-icons-png.flaticon.com/512/1554/1554406.png" alt="Cash on Delivery" class="pay-logo" />
+    <span>Cash on Delivery</span>
+  </label>
+</div>
+
+
+        <button class="pay-btn" (click)="pay()">
+          Pay ${{ totalAmount }}
+        </button>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+        <h3 class="title">📦 Price Details</h3>
+        <div class="price-box">
+          <div class="price-row">
+            <span>Subtotal</span>
+            <span>${{ summary?.subtotal || totalAmount }}</span>
+          </div>
+          <div class="price-row">
+            <span>GST</span>
+            <span>{{ summary?.gstAmount || 0 }}%</span>
+          </div>
+          <div class="price-row" *ngIf="summary?.discountAmount > 0">
+            <span>Discount</span>
+            <span>-${{ summary?.discountAmount }}</span>
+          </div>
+          <div class="price-row">
+            <span>Delivery Charges</span>
+            <span class="free">FREE</span>
+          </div>
+          <hr />
+          <div class="price-row total">
+            <strong>Amount Payable</strong>
+            <strong>${{ totalAmount }}</strong>
+          </div>
+        </div>
+
+        <div class="offers">
+          <h4>🔥 Best Offers</h4>
+          <ul>
+            <li>No Cost EMI on Credit/Debit Cards</li>
+            <li>Flipkart Pay Later EMI available</li>
+            <li>5% Cashback with Axis Bank Card</li>
+          </ul>
+          <a class="view-all">View All Offers</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- CONFIRMATION -->
+<ng-template #confirmation>
+  <div class="confirmation-card">
+    <div class="confirmation-content">
+      <h3 class="greeting">Hi {{ shippingInfo?.name }}</h3>
+      <h2 class="confirmed">✅ Order Confirmed!</h2>
+
+      <p class="details">
+        You’ll receive an email confirmation once your order is shipped.
+      </p>
+
+      <button class="back-home-btn" (click)="backToHome()">
+        Continue
+      </button>
+    </div>
+  </div>
+</ng-template>

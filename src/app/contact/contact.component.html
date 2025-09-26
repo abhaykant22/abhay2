@@ -1,0 +1,120 @@
+<!-- HERO SECTION -->
+<section class="contact-hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Contact Us</h1>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="contact-container">
+
+    <!-- LEFT SIDE: MAP CARD -->
+    <div class="contact-left">
+      <div class="map-card">
+        <h2 class="section-heading">Find Us Here</h2>
+
+        <div class="contact-info">
+          <div class="info-item">
+            <fa-icon [icon]="faMapMarker"></fa-icon>
+            <div>
+              <h4>Address</h4>
+              <p>F209, Phase 8B, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 140307</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <fa-icon [icon]="faEnvelope"></fa-icon>
+            <div>
+              <h4>Email</h4>
+              <p>abhaykant2284@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <fa-icon [icon]="faPhone"></fa-icon>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 7696697264</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GOOGLE MAP EMBED -->
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d54884.03926592607!2d76.65094395153174!3d30.711302495917515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m0!4m3!3m2!1d30.711309!2d76.6921437!5e0!3m2!1sen!2sin!4v1757672762444!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: CONTACT FORM -->
+    <div class="contact-right">
+      <div class="form-card">
+        <h2 class="section-heading">Get in Touch</h2>
+
+        <form (ngSubmit)="sendMessage()" #contactForm="ngForm">
+          <!-- NAME -->
+          <input
+            type="text"
+            [(ngModel)]="formData.name"
+            name="name"
+            placeholder="Your Name"
+            required
+            pattern="[a-zA-Z\s]+"
+            #nameField="ngModel"
+            [ngClass]="{'invalid-input': (nameField.invalid && nameField.touched) || (nameField.invalid && contactForm.submitted)}">
+          <div class="error" *ngIf="(nameField.invalid && nameField.touched) || (nameField.invalid && contactForm.submitted)">
+            Name is required and can only contain letters and spaces.
+          </div>
+
+          <!-- EMAIL -->
+          <!-- EMAIL -->
+<input
+  type="email"
+  [(ngModel)]="formData.email"
+  name="email"
+  placeholder="Your Email"
+  required
+  pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+  #emailField="ngModel"
+  [ngClass]="{'invalid-input': (emailField.invalid && emailField.touched) || (emailField.invalid && contactForm.submitted)}">
+<div class="error" *ngIf="(emailField.invalid && emailField.touched) || (emailField.invalid && contactForm.submitted)">
+  Please enter a valid email address.
+</div>
+
+
+          <!-- SUBJECT -->
+          <input
+            type="text"
+            [(ngModel)]="formData.subject"
+            name="subject"
+            placeholder="Subject"
+            required
+            #subjectField="ngModel"
+            [ngClass]="{'invalid-input': (subjectField.invalid && subjectField.touched) || (subjectField.invalid && contactForm.submitted)}">
+          <div class="error" *ngIf="(subjectField.invalid && subjectField.touched) || (subjectField.invalid && contactForm.submitted)">
+            Subject is required.
+          </div>
+
+          <!-- MESSAGE -->
+          <textarea
+            rows="4"
+            [(ngModel)]="formData.message"
+            name="message"
+            placeholder="Your Message"
+            required
+            #messageField="ngModel"
+            [ngClass]="{'invalid-input': (messageField.invalid && messageField.touched) || (messageField.invalid && contactForm.submitted)}"></textarea>
+          <div class="error" *ngIf="(messageField.invalid && messageField.touched) || (messageField.invalid && contactForm.submitted)">
+            Message is required.
+          </div>
+
+          <!-- SUBMIT BUTTON -->
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
